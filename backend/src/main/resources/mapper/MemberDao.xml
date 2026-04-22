@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.barbershop.dao.MemberDao">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.barbershop.entity.Member">
+        <id column="member_id" property="id"/>
+        <result column="member_no" property="memberNo"/>
+        <result column="phone" property="phone"/>
+        <result column="password" property="password"/>
+        <result column="open_id" property="openId"/>
+        <result column="nickname" property="nickname"/>
+        <result column="real_name" property="realName"/>
+        <result column="gender" property="gender"/>
+        <result column="birthday" property="birthday"/>
+        <result column="avatar" property="avatar"/>
+        <result column="address" property="address"/>
+        <result column="email" property="email"/>
+        <result column="balance" property="balance"/>
+        <result column="points" property="points"/>
+        <result column="member_level" property="memberLevel"/>
+        <result column="status" property="status"/>
+        <result column="register_time" property="registerTime"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+        <result column="last_consume_time" property="lastConsumeTime"/>
+        <result column="last_login_time" property="lastLoginTime"/>
+    </resultMap>
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        member_id, member_no, phone, password, open_id, nickname, real_name, gender, birthday, avatar, address, email, balance, points, member_level, status, register_time, create_time, update_time, last_consume_time, last_login_time
+    </sql>
+
+    <!-- 根据手机号查询 -->
+    <select id="selectByPhone" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from member
+        where phone = #{phone}
+    </select>
+
+    <!-- 根据会员卡号查询 -->
+    <select id="selectByMemberNo" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from member
+        where member_no = #{memberNo}
+    </select>
+
+    <!-- 根据微信OpenID查询会员信息 -->
+    <select id="selectByOpenId" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from member
+        where open_id = #{openId}
+    </select>
+
+    <!-- 更新余额 -->
+    <update id="updateBalance">
+        update member
+        set balance = balance + #{amount},
+            update_time = now()
+        where member_id = #{id}
+    </update>
+
+    <!-- 更新积分 -->
+    <update id="updatePoints">
+        update member
+        set points = points + #{points},
+            update_time = now()
+        where member_id = #{id}
+    </update>
+
+    <!-- 更新最后消费时间 -->
+    <update id="updateLastConsumeTime">
+        update member
+        set last_consume_time = now(),
+            update_time = now()
+        where member_id = #{id}
+    </update>
+
+    <!-- 更新最后登录时间 -->
+    <update id="updateLastLoginTime">
+        update member
+        set last_login_time = now(),
+            update_time = now()
+        where member_id = #{id}
+    </update>
+
+    <!-- 根据会员等级ID查询会员 -->
+    <select id="selectByLevelId" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from member
+        where member_level = #{levelId}
+    </select>
+
+    <!-- 根据状态查询会员 -->
+    <select id="selectByStatus" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from member
+        where status = #{status}
+    </select>
+</mapper>

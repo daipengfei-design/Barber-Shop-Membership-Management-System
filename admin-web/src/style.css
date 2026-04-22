@@ -1,0 +1,274 @@
+:root {
+  /* 品牌色彩系统 */
+  /* 主色调 - 深蓝色系 */
+  --primary-color: #2c3e50;
+  --primary-light: #34495e;
+  --primary-dark: #1a252f;
+  
+  /* 辅助色 - 金色系 */
+  --accent-color: #f39c12;
+  --accent-light: #f8b739;
+  --accent-dark: #e67e22;
+  
+  /* 中性色 */
+  --white: #ffffff;
+  --gray-100: #f8f9fa;
+  --gray-200: #e9ecef;
+  --gray-300: #dee2e6;
+  --gray-400: #ced4da;
+  --gray-500: #adb5bd;
+  --gray-600: #6c757d;
+  --gray-700: #495057;
+  --gray-800: #343a40;
+  --gray-900: #212529;
+  
+  /* 功能色 */
+  --success-color: #28a745;
+  --warning-color: #ffc107;
+  --danger-color: #dc3545;
+  --info-color: #17a2b8;
+  
+  /* 文本色 */
+  --text-primary: #212529;
+  --text-secondary: #6c757d;
+  --text-muted: #adb5bd;
+  
+  /* 背景色 */
+  --bg-primary: #ffffff;
+  --bg-secondary: #f8f9fa;
+  --bg-tertiary: #e9ecef;
+  
+  /* 边框色 */
+  --border-color: #dee2e6;
+  --border-light: #f1f3f5;
+  
+  /* 字体 */
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  
+  /* 其他 */
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  
+  /* 基础设置 */
+  color: var(--text-primary);
+  background-color: var(--bg-secondary);
+}
+
+/* 链接样式 */
+a {
+  font-weight: 500;
+  color: var(--primary-color);
+  text-decoration: none;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+a::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--accent-color);
+  transition: width 0.3s ease;
+}
+
+a:hover {
+  color: var(--accent-color);
+}
+
+a:hover::after {
+  width: 100%;
+}
+
+/* 基础布局 */
+body {
+  margin: 0;
+  padding: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  color: var(--text-primary);
+  background-color: var(--bg-secondary);
+}
+
+/* 应用容器 */
+#app {
+  width: 100%;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+}
+
+/* 按钮样式 */
+button {
+  border-radius: 8px;
+  border: none;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+button:hover::before {
+  left: 100%;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+button:focus,
+button:focus-visible {
+  outline: 3px solid rgba(44, 62, 80, 0.2);
+  outline-offset: 2px;
+}
+
+/* 主要按钮 */
+button.primary {
+  background-color: var(--primary-color);
+  color: var(--white);
+}
+
+button.primary:hover {
+  background-color: var(--primary-light);
+}
+
+/* 次要按钮 */
+button.secondary {
+  background-color: var(--gray-200);
+  color: var(--text-primary);
+}
+
+button.secondary:hover {
+  background-color: var(--gray-300);
+}
+
+/* 成功按钮 */
+button.success {
+  background-color: var(--success-color);
+  color: var(--white);
+}
+
+button.success:hover {
+  background-color: #218838;
+}
+
+/* 警告按钮 */
+button.warning {
+  background-color: var(--warning-color);
+  color: var(--text-primary);
+}
+
+button.warning:hover {
+  background-color: #e0a800;
+}
+
+/* 危险按钮 */
+button.danger {
+  background-color: var(--danger-color);
+  color: var(--white);
+}
+
+button.danger:hover {
+  background-color: #c82333;
+}
+
+/* 表单元素 */
+input, select, textarea {
+  padding: 10px 14px;
+  border: 2px solid var(--border-color);
+  border-radius: 8px;
+  font-size: 14px;
+  width: 100%;
+  box-sizing: border-box;
+  transition: all 0.3s ease;
+  background-color: var(--white);
+  color: var(--text-primary);
+  font-family: inherit;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(44, 62, 80, 0.1);
+  transform: translateY(-1px);
+}
+
+input::placeholder, textarea::placeholder {
+  color: var(--text-muted);
+}
+
+/* 复选框和单选按钮 */
+input[type="checkbox"], input[type="radio"] {
+  width: auto;
+  margin-right: 6px;
+  accent-color: var(--primary-color);
+  cursor: pointer;
+}
+
+/* 动画效果 */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* 工具类 */
+.fade-in {
+  animation: fadeIn 0.5s ease-out;
+}
+
+.slide-in {
+  animation: slideIn 0.3s ease-out;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  button {
+    padding: 0.5em 1em;
+    font-size: 0.9em;
+  }
+  
+  input, select, textarea {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+}

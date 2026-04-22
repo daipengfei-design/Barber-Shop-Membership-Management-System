@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.barbershop.dao.OrderDetailDao">
+
+    <!-- 根据订单ID获取订单明细列表 -->
+    <select id="selectByOrderId" parameterType="java.lang.Long" resultType="com.barbershop.entity.OrderDetail">
+        SELECT 
+            detail_id as id,
+            order_id as orderId,
+            item_type as itemType,
+            item_id as itemId,
+            item_name as itemName,
+            quantity,
+            price,
+            subtotal
+        FROM order_detail
+        WHERE order_id = #{orderId}
+    </select>
+
+</mapper>

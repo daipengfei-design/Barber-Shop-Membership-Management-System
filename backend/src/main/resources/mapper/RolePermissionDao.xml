@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.barbershop.dao.RolePermissionDao">
+
+    <!-- 自定义插入方法，确保同时插入role_id和permission_id字段 -->
+    <insert id="insert" parameterType="com.barbershop.entity.SysRolePermission">
+        INSERT INTO sys_role_permission (role_id, permission_id, create_time)
+        VALUES (#{roleId}, #{permissionId}, #{createTime, jdbcType=TIMESTAMP})
+    </insert>
+
+    <!-- 批量插入方法，用于权限分配 -->
+    <insert id="batchInsert" parameterType="java.util.List">
+        INSERT INTO sys_role_permission (role_id, permission_id, create_time)
+        VALUES
+        <foreach collection="list" item="item" separator=",">
+            (#{item.roleId}, #{item.permissionId}, #{item.createTime, jdbcType=TIMESTAMP})
+        </foreach>
+    </insert>
+</mapper>

@@ -1,0 +1,1 @@
+mysql -u root -p123456 barbershop_system < "d:\Code File\Trae\理发店会员管理系统\backend\sql\add_role_fields.sql"

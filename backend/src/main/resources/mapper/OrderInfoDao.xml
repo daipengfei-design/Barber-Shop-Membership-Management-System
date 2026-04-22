@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.barbershop.dao.OrderInfoDao">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.barbershop.entity.OrderInfo">
+        <id column="order_id" property="id"/>
+        <result column="order_no" property="orderNo"/>
+        <result column="member_id" property="memberId"/>
+        <result column="employee_id" property="staffId"/>
+        <result column="total_amount" property="totalAmount"/>
+        <result column="actual_amount" property="payAmount"/>
+        <result column="discount_amount" property="discountAmount"/>
+        <result column="payment_method" property="payType"/>
+        <result column="status" property="status"/>
+        <result column="order_type" property="orderType"/>
+        <result column="remark" property="remark"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        order_id, order_no, member_id, employee_id, total_amount, actual_amount, discount_amount, payment_method, status, order_type, remark, create_time, update_time
+    </sql>
+
+    <!-- 根据会员ID查询订单 -->
+    <select id="selectByMemberId" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from order_main
+        where member_id = #{memberId}
+        order by create_time desc
+    </select>
+
+    <!-- 根据服务人员ID查询订单 -->
+    <select id="selectByStaffId" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from order_main
+        where employee_id = #{staffId}
+        order by create_time desc
+    </select>
+
+    <!-- 根据订单类型查询订单 -->
+    <select id="selectByOrderType" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from order_main
+        where order_type = #{orderType}
+        order by create_time desc
+    </select>
+
+    <!-- 根据状态查询订单 -->
+    <select id="selectByStatus" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from order_main
+        where status = #{status}
+        order by create_time desc
+    </select>
+
+    <!-- 根据日期范围查询订单 -->
+    <select id="selectByDateRange" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from order_main
+        where create_time between #{startDate} and #{endDate}
+        order by create_time desc
+    </select>
+
+    <!-- 根据订单编号查询 -->
+    <select id="selectByOrderNo" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from order_main
+        where order_no = #{orderNo}
+    </select>
+
+    <!-- 更新订单状态 -->
+    <update id="updateStatus">
+        update order_main
+        set status = #{status},
+            update_time = now()
+        where order_id = #{id}
+    </update>
+    
+    <!-- 查询订单详情（包含会员和员工信息） -->
+    <select id="selectOrderDetailWithMemberAndEmployee" resultType="com.barbershop.vo.OrderInfoVO">
+        SELECT 
+            o.order_id as id,
+            o.order_no as orderNo,
+            o.member_id as memberId,
+            o.employee_id as staffId,
+            o.total_amount as totalAmount,
+            o.actual_amount as payAmount,
+            o.discount_amount as discountAmount,
+            o.payment_method as payType,
+            o.status,
+            o.remark,
+            o.create_time as createTime,
+            o.update_time as updateTime,
+            m.real_name as memberName,
+            m.phone as memberPhone,
+            u.real_name as employeeName,
+            CASE o.payment_method 
+                WHEN 1 THEN '现金'
+                WHEN 2 THEN '微信'
+                WHEN 3 THEN '支付宝'
+                WHEN 4 THEN '余额'
+                ELSE '未知'
+            END as paymentMethodText,
+            CASE o.status
+                WHEN 1 THEN '待支付'
+                WHEN 2 THEN '已支付'
+                WHEN 3 THEN '已完成'
+                WHEN 4 THEN '已取消'
+                ELSE '未知'
+            END as statusText
+        FROM order_main o
+        LEFT JOIN member m ON o.member_id = m.member_id
+        LEFT JOIN sys_user u ON o.employee_id = u.user_id
+        WHERE o.order_id = #{id}
+    </select>
+</mapper>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.barbershop.dao.OrderDetailDao">
+
+    <!-- 结果映射 -->
+    <resultMap id="BaseResultMap" type="com.barbershop.entity.OrderDetail">
+        <id column="detail_id" property="id" jdbcType="BIGINT"/>
+        <result column="order_id" property="orderId" jdbcType="BIGINT"/>
+        <result column="item_type" property="itemType" jdbcType="INTEGER"/>
+        <result column="item_id" property="itemId" jdbcType="BIGINT"/>
+        <result column="item_name" property="itemName" jdbcType="VARCHAR"/>
+        <result column="quantity" property="quantity" jdbcType="INTEGER"/>
+        <result column="price" property="price" jdbcType="DECIMAL"/>
+        <result column="subtotal" property="subtotal" jdbcType="DECIMAL"/>
+    </resultMap>
+
+    <!-- 根据订单ID获取订单明细列表 -->
+    <select id="selectByOrderId" parameterType="java.lang.Long" resultMap="BaseResultMap">
+        SELECT 
+            detail_id, order_id, item_type, item_id, item_name, quantity, price, subtotal
+        FROM 
+            order_detail
+        WHERE 
+            order_id = #{orderId,jdbcType=BIGINT}
+    </select>
+
+</mapper>

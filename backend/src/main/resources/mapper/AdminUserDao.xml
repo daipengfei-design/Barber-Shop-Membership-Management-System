@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.barbershop.dao.AdminUserDao">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.barbershop.entity.AdminUser">
+        <id column="user_id" property="id"/>
+        <result column="username" property="username"/>
+        <result column="password" property="password"/>
+        <result column="real_name" property="realName"/>
+        <result column="phone" property="phone"/>
+        <result column="email" property="email"/>
+        <result column="status" property="status"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+        <result column="last_login_time" property="lastLoginTime"/>
+        <result column="login_count" property="loginCount"/>
+    </resultMap>
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        user_id, username, password, real_name, phone, email, status, create_time, update_time, last_login_time, login_count
+    </sql>
+
+    <!-- 根据用户名查询 -->
+    <select id="selectByUsername" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from sys_user
+        where username = #{username}
+    </select>
+
+    <!-- 根据手机号查询 -->
+    <select id="selectByPhone" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from sys_user
+        where phone = #{phone}
+    </select>
+
+    <!-- 根据邮箱查询 -->
+    <select id="selectByEmail" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from sys_user
+        where email = #{email}
+    </select>
+
+    <!-- 更新最后登录时间和登录次数 -->
+    <update id="updateLoginInfo">
+        update sys_user
+        set last_login_time = #{lastLoginTime},
+            login_count = login_count + 1,
+            update_time = #{updateTime}
+        where id = #{id}
+    </update>
+
+    <!-- 更新密码 -->
+    <update id="updatePassword">
+        update sys_user
+        set password = #{password},
+            update_time = #{updateTime}
+        where id = #{id}
+    </update>
+
+    <!-- 删除用户角色关联记录 -->
+    <delete id="deleteUserRoleByUserId">
+        DELETE FROM sys_user_role WHERE user_id = #{userId}
+    </delete>
+
+    <!-- 删除员工服务关联记录 -->
+    <delete id="deleteEmployeeServiceByEmployeeId">
+        DELETE FROM employee_service WHERE employee_id = #{employeeId}
+    </delete>
+
+    <!-- 删除排班记录 -->
+    <delete id="deleteScheduleByEmployeeId">
+        DELETE FROM schedule WHERE employee_id = #{employeeId}
+    </delete>
+
+    <!-- 删除预约记录 -->
+    <delete id="deleteAppointmentByEmployeeId">
+        DELETE FROM appointment WHERE employee_id = #{employeeId}
+    </delete>
+
+    <!-- 删除订单记录 -->
+    <delete id="deleteOrderByEmployeeId">
+        DELETE FROM order_main WHERE employee_id = #{employeeId}
+    </delete>
+    
+    <!-- 查询用户角色信息 -->
+    <select id="selectUserRoles" resultType="map">
+        SELECT 
+            sr.role_id,
+            sr.role_name
+        FROM 
+            sys_user_role sur
+        LEFT JOIN 
+            sys_role sr ON sur.role_id = sr.role_id
+        WHERE 
+            sur.user_id = #{user_id}
+    </select>
+    
+    <!-- 插入用户角色关联 -->
+    <insert id="insertUserRole">
+        INSERT INTO sys_user_role (user_id, role_id) VALUES (#{userId}, #{roleId})
+    </insert>
+</mapper>

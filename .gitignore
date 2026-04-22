@@ -1,0 +1,75 @@
+# ========================
+# 通用忽略规则
+# ========================
+
+# 操作系统文件
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# 嵌套 Git 仓库
+miniapp/
+
+# IDE / 编辑器
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+!.vscode/extensions.json
+!.vscode/launch.json
+
+# 日志文件
+*.log
+logs/
+hs_err_pid*
+replay_pid*
+
+# ========================
+# 后端 (Java / Spring Boot)
+# ========================
+
+# Maven 构建产物
+backend/target/
+
+# 敏感配置文件（包含密码、密钥等）
+backend/src/main/resources/application-prod.yml
+backend/login_data*.json
+
+# JVM 崩溃日志
+backend/*.log
+
+# SQL 脚本中的敏感数据
+backend/fix_member_coupon_table.sql
+
+# ========================
+# 前端 (Vue / Node.js)
+# ========================
+
+# 依赖目录
+admin-web/node_modules/
+miniapp/node_modules/
+node_modules/
+
+# 构建产物
+admin-web/dist/
+miniapp/dist/
+miniapp/unpackage/
+
+# 环境变量文件（包含本地配置）
+admin-web/.env.local
+admin-web/.env.*.local
+
+# ========================
+# 其他
+# ========================
+
+# 临时文件
+*.tmp
+*.bak
+*.swp
+*~
+
+# 压缩文件
+*.zip
+*.tar.gz

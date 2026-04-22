@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.barbershop.dao.AppointmentDao">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.barbershop.entity.Appointment">
+        <id column="appointment_id" property="id"/>
+        <result column="member_id" property="memberId"/>
+        <result column="employee_id" property="employeeId"/>
+        <result column="service_id" property="serviceId"/>
+        <result column="appointment_time" property="appointmentTime"/>
+        <result column="status" property="status"/>
+        <result column="remark" property="remark"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        appointment_id, member_id, employee_id, service_id, appointment_time, status, remark, create_time, update_time
+    </sql>
+
+    <!-- 根据会员ID查询预约 -->
+    <select id="selectByMemberId" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from appointment
+        where member_id = #{memberId}
+        order by appointment_time desc
+    </select>
+
+    <!-- 根据员工ID查询预约 -->
+    <select id="selectByStaffId" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from appointment
+        where employee_id = #{employeeId}
+        order by appointment_time desc
+    </select>
+
+    <!-- 更新预约状态 -->
+    <update id="updateStatus">
+        update appointment
+        set status = #{status}
+        where appointment_id = #{id}
+    </update>
+    
+    <!-- 查询所有预约列表（包含会员和员工信息） -->
+    <select id="selectAllAppointmentsWithMemberAndEmployee" resultType="com.barbershop.vo.AppointmentVO">
+        SELECT 
+            a.appointment_id as id,
+            a.member_id as memberId,
+            a.employee_id as employeeId,
+            a.service_id as serviceId,
+            a.appointment_time as appointmentTime,
+            a.status,
+            a.remark,
+            a.create_time as createTime,
+            a.update_time as updateTime,
+            m.real_name as memberName,
+            m.phone as memberPhone,
+            u.real_name as employeeName,
+            s.service_name as serviceName,
+            CASE a.status
+                WHEN 0 THEN '待确认'
+                WHEN 1 THEN '已确认'
+                WHEN 2 THEN '已完成'
+                WHEN 3 THEN '已取消'
+                ELSE '未知'
+            END as statusText
+        FROM appointment a
+        LEFT JOIN member m ON a.member_id = m.member_id
+        LEFT JOIN sys_user u ON a.employee_id = u.user_id
+        LEFT JOIN service_item s ON a.service_id = s.service_id
+        ORDER BY a.appointment_time desc
+    </select>
+    
+    <!-- 根据ID查询预约详情（包含会员和员工信息） -->
+    <select id="selectAppointmentDetailWithMemberAndEmployee" resultType="com.barbershop.vo.AppointmentVO">
+        SELECT 
+            a.appointment_id as id,
+            a.member_id as memberId,
+            a.employee_id as employeeId,
+            a.service_id as serviceId,
+            a.appointment_time as appointmentTime,
+            a.status,
+            a.remark,
+            a.create_time as createTime,
+            a.update_time as updateTime,
+            m.real_name as memberName,
+            m.phone as memberPhone,
+            u.real_name as employeeName,
+            s.service_name as serviceName,
+            CASE a.status
+                WHEN 0 THEN '待确认'
+                WHEN 1 THEN '已确认'
+                WHEN 2 THEN '已完成'
+                WHEN 3 THEN '已取消'
+                ELSE '未知'
+            END as statusText
+        FROM appointment a
+        LEFT JOIN member m ON a.member_id = m.member_id
+        LEFT JOIN sys_user u ON a.employee_id = u.user_id
+        LEFT JOIN service_item s ON a.service_id = s.service_id
+        WHERE a.appointment_id = #{id}
+    </select>
+    
+    <!-- 根据会员ID查询预约列表（包含会员和员工信息） -->
+    <select id="selectAppointmentsByMemberIdWithDetails" resultType="com.barbershop.vo.AppointmentVO">
+        SELECT 
+            a.appointment_id as id,
+            a.member_id as memberId,
+            a.employee_id as employeeId,
+            a.service_id as serviceId,
+            a.appointment_time as appointmentTime,
+            a.status,
+            a.remark,
+            a.create_time as createTime,
+            a.update_time as updateTime,
+            m.real_name as memberName,
+            m.phone as memberPhone,
+            u.real_name as employeeName,
+            s.service_name as serviceName,
+            CASE a.status
+                WHEN 0 THEN '待确认'
+                WHEN 1 THEN '已确认'
+                WHEN 2 THEN '已完成'
+                WHEN 3 THEN '已取消'
+                ELSE '未知'
+            END as statusText
+        FROM appointment a
+        LEFT JOIN member m ON a.member_id = m.member_id
+        LEFT JOIN sys_user u ON a.employee_id = u.user_id
+        LEFT JOIN service_item s ON a.service_id = s.service_id
+        WHERE a.member_id = #{memberId}
+        ORDER BY a.appointment_time desc
+    </select>
+</mapper>

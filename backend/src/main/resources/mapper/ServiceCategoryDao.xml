@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.barbershop.dao.ServiceCategoryDao">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.barbershop.entity.ServiceCategory">
+        <id column="id" property="id"/>
+        <result column="name" property="name"/>
+        <result column="parent_id" property="parentId"/>
+        <result column="icon" property="icon"/>
+        <result column="description" property="description"/>
+        <result column="sort" property="sort"/>
+        <result column="status" property="status"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        id, name, parent_id, icon, description, sort, status, create_time, update_time
+    </sql>
+
+    <!-- 查询顶级类别 -->
+    <select id="selectTopCategories" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from service_category
+        where parent_id is null or parent_id = 0
+        order by sort asc, id asc
+    </select>
+
+    <!-- 根据父类别ID查询子类别 -->
+    <select id="selectByParentId" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from service_category
+        where parent_id = #{parentId}
+        order by sort asc, id asc
+    </select>
+
+    <!-- 查询所有启用的类别 -->
+    <select id="selectEnabledCategories" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from service_category
+        where status = 1
+        order by sort asc, id asc
+    </select>
+</mapper>

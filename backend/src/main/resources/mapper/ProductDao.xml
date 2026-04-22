@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.barbershop.dao.ProductDao">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.barbershop.entity.Product">
+        <id column="product_id" property="id"/>
+        <result column="product_no" property="productNo"/>
+        <result column="product_name" property="name"/>
+        <result column="category_id" property="categoryId"/>
+        <result column="cost_price" property="costPrice"/>
+        <result column="sell_price" property="price"/>
+        <result column="stock" property="stock"/>
+        <result column="warn_stock" property="minStock"/>
+        <result column="unit" property="unit"/>
+        <result column="barcode" property="barcode"/>
+        <result column="description" property="description"/>
+        <result column="image_url" property="image"/>
+        <result column="status" property="status"/>
+        <result column="sort" property="sortOrder"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        product_id, product_no, product_name, category_id, cost_price, sell_price, stock, warn_stock, unit, barcode, description, image_url, status, sort, create_time, update_time
+    </sql>
+
+    <!-- 根据类别ID查询产品 -->
+    <select id="selectByCategoryId" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from product
+        where category_id = #{categoryId}
+        and status = 1
+        order by sort asc, create_time desc
+    </select>
+
+    <!-- 根据产品编号查询 -->
+    <select id="selectByProductNo" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from product
+        where product_no = #{productNo}
+    </select>
+
+    <!-- 根据状态查询产品 -->
+    <select id="selectByStatus" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from product
+        where status = #{status}
+        order by sort asc, create_time desc
+    </select>
+
+    <!-- 批量更新产品库存 -->
+    <update id="updateStock">
+        update product
+        set stock = stock + #{quantity},
+            update_time = now()
+        where id = #{id}
+        and stock + #{quantity} >= 0
+    </update>
+
+    <!-- 查询库存预警产品列表 -->
+    <select id="selectStockWarnList" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from product
+        where stock &lt;= warn_stock
+        and status = 1
+        order by stock asc
+    </select>
+</mapper>

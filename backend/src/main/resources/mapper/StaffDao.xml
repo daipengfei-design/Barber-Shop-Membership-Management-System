@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.barbershop.dao.StaffDao">
+    
+    <!-- 根据员工工号查询员工信息 -->
+    <select id="selectByEmployeeId" resultType="com.barbershop.entity.Staff">
+        SELECT * FROM staff WHERE employee_id = #{employeeId}
+    </select>
+    
+    <!-- 根据手机号查询员工信息 -->
+    <select id="selectByPhone" resultType="com.barbershop.entity.Staff">
+        SELECT * FROM staff WHERE phone = #{phone}
+    </select>
+    
+    <!-- 多条件分页查询员工 -->
+    <select id="selectByMultipleConditions" resultType="com.barbershop.entity.Staff">
+        SELECT * FROM staff
+        <where>
+            <if test="name != null and name != ''">
+                AND name LIKE CONCAT('%', #{name}, '%')
+            </if>
+            <if test="employeeId != null and employeeId != ''">
+                AND employee_id LIKE CONCAT('%', #{employeeId}, '%')
+            </if>
+            <if test="position != null and position != ''">
+                AND position = #{position}
+            </if>
+            <if test="status != null">
+                AND status = #{status}
+            </if>
+        </where>
+        ORDER BY create_time DESC
+    </select>
+    
+    <!-- 根据职位查询员工列表 -->
+    <select id="selectByPosition" resultType="com.barbershop.entity.Staff">
+        SELECT * FROM staff WHERE position = #{position} ORDER BY create_time DESC
+    </select>
+    
+    <!-- 根据状态查询员工列表 -->
+    <select id="selectByStatus" resultType="com.barbershop.entity.Staff">
+        SELECT * FROM staff WHERE status = #{status} ORDER BY create_time DESC
+    </select>
+    
+</mapper>

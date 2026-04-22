@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.barbershop.dao.ServiceItemDao">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.barbershop.entity.ServiceItem">
+        <id column="service_id" property="id"/>
+        <result column="service_name" property="name"/>
+        <result column="category_id" property="categoryId"/>
+        <result column="price" property="price"/>
+        <result column="duration" property="duration"/>
+        <result column="description" property="description"/>
+        <result column="image_url" property="imageUrl"/>
+        <result column="sort" property="sort"/>
+        <result column="status" property="status"/>
+        <result column="rating" property="rating"/>
+        <result column="bookings" property="bookings"/>
+        <result column="apply_gender" property="applyGender"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        service_id, service_name, category_id, price, duration, description, image_url, sort, status, rating, bookings, apply_gender, create_time, update_time
+    </sql>
+
+    <!-- 根据类别ID查询服务项目 -->
+    <select id="selectByCategoryId" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from service_item
+        where category_id = #{categoryId}
+        order by sort asc, service_id asc
+    </select>
+
+    <!-- 根据状态查询服务项目 -->
+    <select id="selectByStatus" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from service_item
+        where status = #{status}
+        order by sort asc, service_id asc
+    </select>
+
+    <!-- 根据适用性别查询服务项目 -->
+    <select id="selectByApplyGender" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from service_item
+        where apply_gender = #{applyGender} or apply_gender = 0
+        order by sort asc, service_id asc
+    </select>
+
+    <!-- 批量更新状态 -->
+    <update id="batchUpdateStatus">
+        update service_item
+        set status = #{status},
+            update_time = now()
+        where service_id in
+        <foreach collection="ids" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </update>
+</mapper>

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.barbershop.dao.MemberLevelDao">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.barbershop.entity.MemberLevel">
+        <id column="id" property="id"/>
+        <result column="level_key" property="levelKey"/>
+        <result column="level_name" property="name"/>
+        <result column="min_points" property="requiredPoints"/>
+        <result column="min_consume" property="requiredConsume"/>
+        <result column="discount" property="discountRate"/>
+        <result column="points_multiple" property="pointsMultiple"/>
+        <result column="description" property="description"/>
+        <result column="sort" property="sort"/>
+        <result column="status" property="status"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        id, level_key, level_name, min_points, min_consume, discount, points_multiple, description, sort, status, create_time, update_time
+    </sql>
+
+    <!-- 根据积分查询等级 -->
+    <select id="selectByPoints" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from member_level
+        where status = 1
+        and min_points &lt;= #{points}
+        order by min_points desc
+        limit 1
+    </select>
+
+    <!-- 根据消费金额查询等级 -->
+    <select id="selectByConsumeAmount" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from member_level
+        where status = 1
+        and min_consume &lt;= #{consumeAmount}
+        order by min_consume desc
+        limit 1
+    </select>
+
+    <!-- 根据等级标识查询 -->
+    <select id="selectByLevelKey" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from member_level
+        where level_key = #{levelKey}
+    </select>
+
+    <!-- 根据状态查询会员等级 -->
+    <select id="selectByStatus" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from member_level
+        where status = #{status}
+        order by sort asc, id asc
+    </select>
+</mapper>

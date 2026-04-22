@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lumière | 高端美发沙龙</title>
+  <!-- 引入外部资源 -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Garamond:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind 配置 -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#F9F7F1', // 奶油白（背景）
+            lightBeige: '#E8DFCC', // 浅米黄（主色）
+            warmBeige: '#D4C5A8', // 暖米黄（强调）
+            brown: '#8B5A2B', // 棕褐色（辅助色）
+            deepBrown: '#5D4037', // 深棕（文字）
+            gold: '#D4AF37', // 浅金（点缀）
+          },
+          fontFamily: {
+            serif: ['Garamond', 'serif'],
+            sans: ['Montserrat', 'sans-serif'],
+          },
+          boxShadow: {
+            'soft': '0 4px 12px rgba(0, 0, 0, 0.08)',
+            'hover': '0 8px 16px rgba(0, 0, 0, 0.12)',
+          }
+        },
+      }
+    }
+  </script>
+  
+  <!-- 自定义工具类 -->
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .content-auto {
+        content-visibility: auto;
+      }
+      .card-hover {
+        @apply transition-all duration-300 hover:shadow-hover hover:-translate-y-1;
+      }
+      .btn-effect {
+        @apply transition-all duration-300 hover:opacity-90 hover:scale-105;
+      }
+      .nav-scroll {
+        @apply bg-cream/95 backdrop-blur-sm shadow-sm;
+      }
+    }
+  </style>
+  
+  <style>
+    /* 基础样式 */
+    body {
+      background-color: #F9F7F1;
+      color: #5D4037;
+      font-family: 'Montserrat', sans-serif;
+    }
+    
+    /* 平滑滚动 */
+    html {
+      scroll-behavior: smooth;
+    }
+    
+    /* 轮播图渐变遮罩 */
+    .carousel-overlay {
+      background: linear-gradient(to bottom, rgba(249, 247, 241, 0) 0%, rgba(249, 247, 241, 0.8) 80%, rgba(249, 247, 241, 1) 100%);
+    }
+    
+    /* 图标样式统一 */
+    .icon {
+      width: 24px;
+      height: 24px;
+      stroke-width: 1.5;
+      stroke: #8B5A2B;
+      fill: none;
+    }
+    
+    /* 导航栏滚动效果 */
+    .navbar {
+      transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    }
+  </style>
+</head>
+
+<body class="font-sans text-deepBrown antialiased">
+  <!-- 顶部导航栏 -->
+  <header class="navbar fixed top-0 left-0 right-0 z-50 bg-transparent py-3 px-4 md:px-6">
+    <div class="container mx-auto flex items-center justify-between">
+      <!-- 品牌Logo -->
+      <a href="#" class="flex items-center space-x-2">
+        <span class="font-serif text-2xl font-bold text-brown tracking-wide">Lumière</span>
+        <i class="fa fa-scissors text-gold"></i>
+      </a>
+      
+      <!-- 搜索按钮 -->
+      <button class="btn-effect p-2 rounded-full hover:bg-lightBeige/30">
+        <i class="fa fa-search text-brown"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- 主内容区 -->
+  <main class="pt-16 pb-20">
+    <!-- 轮播图 -->
+    <section class="relative h-[300px] md:h-[450px] overflow-hidden rounded-b-[30px]">
+      <div class="carousel relative h-full">
+        <div class="carousel-item absolute inset-0 opacity-100 transition-opacity duration-1000">
+          <img src="https://picsum.photos/id/64/1200/800" alt="高端美发服务" class="w-full h-full object-cover">
+        </div>
+        <div class="carousel-item absolute inset-0 opacity-0 transition-opacity duration-1000">
+          <img src="https://picsum.photos/id/237/1200/800" alt="专业发型设计" class="w-full h-full object-cover">
+        </div>
+        <div class="carousel-item absolute inset-0 opacity-0 transition-opacity duration-1000">
+          <img src="https://picsum.photos/id/91/1200/800" alt="奢华护理体验" class="w-full h-full object-cover">
+        </div>
+        
+        <!-- 渐变遮罩 -->
+        <div class="carousel-overlay absolute inset-0"></div>
+        
+        <!-- 轮播控制按钮 -->
+        <button class="absolute left-4 top-1/2 -translate-y-1/2 bg-white/80 rounded-full p-2 shadow-soft btn-effect">
+          <i class="fa fa-chevron-left text-brown"></i>
+        </button>
+        <button class="absolute right-4 top-1/2 -translate-y-1/2 bg-white/80 rounded-full p-2 shadow-soft btn-effect">
+          <i class="fa fa-chevron-right text-brown"></i>
+        </button>
+        
+        <!-- 轮播指示器 -->
+        <div class="absolute bottom-6 left-1/2 -translate-x-1/2 flex space-x-2">
+          <button class="w-2 h-2 rounded-full bg-gold"></button>
+          <button class="w-2 h-2 rounded-full bg-white/60"></button>
+          <button class="w-2 h-2 rounded-full bg-white/60"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 快捷功能区 -->
+    <section class="container mx-auto px-4 md:px-6 mt-8">
+      <div class="grid grid-cols-4 gap-4">
+        <!-- 我的预约 -->
+        <a href="#" class="flex flex-col items-center justify-center p-4 bg-white rounded-xl shadow-soft card-hover">
+          <div class="w-12 h-12 rounded-full bg-lightBeige/30 flex items-center justify-center mb-2">
+            <i class="fa fa-calendar text-brown text-xl"></i>
+          </div>
+          <span class="text-sm font-medium text-brown">我的预约</span>
+        </a>
+        
+        <!-- 优惠券 -->
+        <a href="#" class="flex flex-col items-center justify-center p-4 bg-white rounded-xl shadow-soft card-hover">
+          <div class="w-12 h-12 rounded-full bg-lightBeige/30 flex items-center justify-center mb-2">
+            <i class="fa fa-ticket text-gold text-xl"></i>
+          </div>
+          <span class="text-sm font-medium text-brown">优惠券</span>
+        </a>
+        
+        <!-- 产品商城 -->
+        <a href="#" class="flex flex-col items-center justify-center p-4 bg-white rounded-xl shadow-soft card-hover">
+          <div class="w-12 h-12 rounded-full bg-lightBeige/30 flex items-center justify-center mb-2">
+            <i class="fa fa-shopping-bag text-brown text-xl"></i>
+          </div>
+          <span class="text-sm font-medium text-brown">产品商城</span>
+        </a>
+        
+        <!-- 会员中心 -->
+        <a href="#" class="flex flex-col items-center justify-center p-4 bg-white rounded-xl shadow-soft card-hover">
+          <div class="w-12 h-12 rounded-full bg-lightBeige/30 flex items-center justify-center mb-2">
+            <i class="fa fa-crown text-gold text-xl"></i>
+          </div>
+          <span class="text-sm font-medium text-brown">会员中心</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 热门服务 -->
+    <section class="container mx-auto px-4 md:px-6 mt-12">
+      <div class="flex justify-between items-end mb-6">
+        <h2 class="font-serif text-[clamp(1.5rem,3vw,2rem)] font-bold text-deepBrown">热门服务</h2>
+        <a href="#" class="text-brown flex items-center text-sm font-medium btn-effect">
+          查看全部 <i class="fa fa-long-arrow-right ml-1"></i>
+        </a>
+      </div>
+      
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
+        <!-- 服务卡片1 -->
+        <div class="bg-white rounded-xl overflow-hidden shadow-soft card-hover">
+          <img src="https://picsum.photos/id/1025/600/400" alt="精致剪发" class="w-full h-48 object-cover">
+          <div class="p-4">
+            <h3 class="font-medium text-deepBrown mb-1">精致剪发</h3>
+            <p class="text-xs text-gray-600 mb-2">专业造型师定制剪裁</p>
+            <div class="flex justify-between items-center">
+              <span class="font-serif text-lg font-bold text-brown">¥388</span>
+              <button class="bg-lightBeige text-brown text-sm px-3 py-1 rounded-full btn-effect">
+                预约
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 服务卡片2 -->
+        <div class="bg-white rounded-xl overflow-hidden shadow-soft card-hover">
+          <img src="https://picsum.photos/id/1082/600/400" alt="染烫护理" class="w-full h-48 object-cover">
+          <div class="p-4">
+            <h3 class="font-medium text-deepBrown mb-1">染烫护理</h3>
+            <p class="text-xs text-gray-600 mb-2">植物染剂+烫后修复</p>
+            <div class="flex justify-between items-center">
+              <span class="font-serif text-lg font-bold text-brown">¥880</span>
+              <button class="bg-lightBeige text-brown text-sm px-3 py-1 rounded-full btn-effect">
+                预约
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 服务卡片3 -->
+        <div class="bg-white rounded-xl overflow-hidden shadow-soft card-hover">
+          <img src="https://picsum.photos/id/1074/600/400" alt="奢华护理" class="w-full h-48 object-cover">
+          <div class="p-4">
+            <h3 class="font-medium text-deepBrown mb-1">奢华护理</h3>
+            <p class="text-xs text-gray-600 mb-2">深层滋养+毛鳞片修复</p>
+            <div class="flex justify-between items-center">
+              <span class="font-serif text-lg font-bold text-brown">¥580</span>
+              <button class="bg-lightBeige text-brown text-sm px-3 py-1 rounded-full btn-effect">
+                预约
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 服务卡片4 -->
+        <div class="bg-white rounded-xl overflow-hidden shadow-soft card-hover">
+          <img src="https://picsum.photos/id/1062/600/400" alt="接发造型" class="w-full h-48 object-cover">
+          <div class="p-4">
+            <h3 class="font-medium text-deepBrown mb-1">接发造型</h3>
+            <p class="text-xs text-gray-600 mb-2">隐形接发+定制造型</p>
+            <div class="flex justify-between items-center">
+              <span class="font-serif text-lg font-bold text-brown">¥1680</span>
+              <button class="bg-lightBeige text-brown text-sm px-3 py-1 rounded-full btn-effect">
+                预约
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 精选产品 -->
+    <section class="container mx-auto px-4 md:px-6 mt-12">
+      <div class="flex justify-between items-end mb-6">
+        <h2 class="font-serif text-[clamp(1.5rem,3vw,2rem)] font-bold text-deepBrown">精选产品</h2>
+        <a href="#" class="text-brown flex items-center text-sm font-medium btn-effect">
+          查看全部 <i class="fa fa-long-arrow-right ml-1"></i>
+        </a>
+      </div>
+      
+      <div class="overflow-x-auto pb-4">
+        <div class="flex space-x-4 md:space-x-6 min-w-max">
+          <!-- 产品卡片1 -->
+          <div class="bg-white rounded-xl overflow-hidden shadow-soft w-56 card-hover">
+            <div class="relative">
+              <img src="https://picsum.photos/id/96/400/400" alt="修复发膜" class="w-full h-64 object-cover">
+              <span class="absolute top-3 right-3 bg-gold/20 text-gold text-xs px-2 py-1 rounded-full">热销</span>
+            </div>
+            <div class="p-4">
+              <h3 class="font-medium text-deepBrown mb-1">鱼子酱修复发膜</h3>
+              <p class="text-xs text-gray-600 mb-2">深层滋养 修复受损发质</p>
+              <div class="flex justify-between items-center">
+                <span class="font-serif text-lg font-bold text-brown">¥398</span>
+                <button class="bg-brown text-white text-sm px-3 py-1 rounded-full btn-effect">
+                  购买
+                </button>
+              </div>
+            </div>
+          </div>
+          
+          <!-- 产品卡片2 -->
+          <div class="bg-white rounded-xl overflow-hidden shadow-soft w-56 card-hover">
+            <div class="relative">
+              <img src="https://picsum.photos/id/21/400/400" alt="柔顺洗发水" class="w-full h-64 object-cover">
+            </div>
+            <div class="p-4">
+              <h3 class="font-medium text-deepBrown mb-1">氨基酸柔顺洗发水</h3>
+              <p class="text-xs text-gray-600 mb-2">温和清洁 持久留香</p>
+              <div class="flex justify-between items-center">
+                <span class="font-serif text-lg font-bold text-brown">¥268</span>
+                <button class="bg-brown text-white text-sm px-3 py-1 rounded-full btn-effect">
+                  购买
+                </button>
+              </div>
+            </div>
+          </div>
+          
+          <!-- 产品卡片3 -->
+          <div class="bg-white rounded-xl overflow-hidden shadow-soft w-56 card-hover">
+            <div class="relative">
+              <img src="https://picsum.photos/id/177/400/400" alt="护发精油" class="w-full h-64 object-cover">
+              <span class="absolute top-3 right-3 bg-gold/20 text-gold text-xs px-2 py-1 rounded-full">新品</span>
+            </div>
+            <div class="p-4">
+              <h3 class="font-medium text-deepBrown mb-1">摩洛哥护发精油</h3>
+              <p class="text-xs text-gray-600 mb-2">防毛躁 提亮光泽</p>
+              <div class="flex justify-between items-center">
+                <span class="font-serif text-lg font-bold text-brown">¥328</span>
+                <button class="bg-brown text-white text-sm px-3 py-1 rounded-full btn-effect">
+                  购买
+                </button>
+              </div>
+            </div>
+          </div>
+          
+          <!-- 产品卡片4 -->
+          <div class="bg-white rounded-xl overflow-hidden shadow-soft w-56 card-hover">
+            <div class="relative">
+              <img src="https://picsum.photos/id/26/400/400" alt="造型喷雾" class="w-full h-64 object-cover">
+            </div>
+            <div class="p-4">
+              <h3 class="font-medium text-deepBrown mb-1">定型造型喷雾</h3>
+              <p class="text-xs text-gray-600 mb-2">持久定型 自然不僵硬</p>
+              <div class="flex justify-between items-center">
+                <span class="font-serif text-lg font-bold text-brown">¥198</span>
+                <button class="bg-brown text-white text-sm px-3 py-1 rounded-full btn-effect">
+                  购买
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 明星造型师 -->
+    <section class="container mx-auto px-4 md:px-6 mt-12">
+      <div class="flex justify-between items-end mb-6">
+        <h2 class="font-serif text-[clamp(1.5rem,3vw,2rem)] font-bold text-deepBrown">明星造型师</h2>
+        <a href="#" class="text-brown flex items-center text-sm font-medium btn-effect">
+          查看全部 <i class="fa fa-long-arrow-right ml-1"></i>
+        </a>
+      </div>
+      
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+        <!-- 造型师1 -->
+        <div class="bg-white rounded-xl overflow-hidden shadow-soft card-hover">
+          <div class="relative">
+            <img src="https://picsum.photos/id/1012/400/400" alt="造型师Lisa" class="w-full h-64 object-cover">
+            <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4">
+              <h3 class="font-medium text-white">Lisa Wang</h3>
+              <p class="text-xs text-white/80">资深发型设计师</p>
+            </div>
+          </div>
+          <div class="p-4">
+            <div class="flex items-center mb-2">
+              <span class="text-gold mr-1"><i class="fa fa-star"></i></span>
+              <span class="font-medium">4.9</span>
+              <span class="text-xs text-gray-500 ml-1">(286)</span>
+            </div>
+            <p class="text-xs text-gray-600 mb-3">擅长：法式慵懒卷、质感短发、色彩定制</p>
+            <button class="w-full bg-lightBeige text-brown text-sm py-2 rounded-full btn-effect">
+              预约咨询
+            </button>
+          </div>
+        </div>
+        
+        <!-- 造型师2 -->
+        <div class="bg-white rounded-xl overflow-hidden shadow-soft card-hover">
+          <div class="relative">
+            <img src="https://picsum.photos/id/1027/400/400" alt="造型师Mark" class="w-full h-64 object-cover">
+            <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4">
+              <h3 class="font-medium text-white">Mark Chen</h3>
+              <p class="text-xs text-white/80">明星御用造型师</p>
+            </div>
+          </div>
+          <div class="p-4">
+            <div class="flex items-center mb-2">
+              <span class="text-gold mr-1"><i class="fa fa-star"></i></span>
+              <span class="font-medium">4.8</span>
+              <span class="text-xs text-gray-500 ml-1">(324)</span>
+            </div>
+            <p class="text-xs text-gray-600 mb-3">擅长：男士油头、商业剪裁、烫染设计</p>
+            <button class="w-full bg-lightBeige text-brown text-sm py-2 rounded-full btn-effect">
+              预约咨询
+            </button>
+          </div>
+        </div>
+        
+        <!-- 造型师3 -->
+        <div class="bg-white rounded-xl overflow-hidden shadow-soft card-hover">
+          <div class="relative">
+            <img src="https://picsum.photos/id/1066/400/400" alt="造型师Emma" class="w-full h-64 object-cover">
+            <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4">
+              <h3 class="font-medium text-white">Emma Liu</h3>
+              <p class="text-xs text-white/80">高级色彩师</p>
+            </div>
+          </div>
+          <div class="p-4">
+            <div class="flex items-center mb-2">
+              <span class="text-gold mr-1"><i class="fa fa-star"></i></span>
+              <span class="font-medium">4.9</span>
+              <span class="text-xs text-gray-500 ml-1">(198)</span>
+            </div>
+            <p class="text-xs text-gray-600 mb-3">擅长：微潮色、冷棕色、挑染设计</p>
+            <button class="w-full bg-lightBeige text-brown text-sm py-2 rounded-full btn-effect">
+              预约咨询
+            </button>
+          </div>
+        </div>
+        
+        <!-- 造型师4 -->
+        <div class="bg-white rounded-xl overflow-hidden shadow-soft card-hover">
+          <div class="relative">
+            <img src="https://picsum.photos/id/1077/400/400" alt="造型师Alex" class="w-full h-64 object-cover">
+            <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4">
+              <h3 class="font-medium text-white">Alex Zhang</h3>
+              <p class="text-xs text-white/80">护理专家</p>
+            </div>
+          </div>
+          <div class="p-4">
+            <div class="flex items-center mb-2">
+              <span class="text-gold mr-1"><i class="fa fa-star"></i></span>
+              <span class="font-medium">4.7</span>
+              <span class="text-xs text-gray-500 ml-1">(245)</span>
+            </div>
+            <p class="text-xs text-gray-600 mb-3">擅长：发质修复、头皮护理、高端养护</p>
+            <button class="w-full bg-lightBeige text-brown text-sm py-2 rounded-full btn-effect">
+              预约咨询
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 会员福利区 -->
+    <section class="container mx-auto px-4 md:px-6 mt-12">
+      <div class="bg-gradient-to-r from-brown/90 to-deepBrown rounded-2xl overflow-hidden shadow-soft">
+        <div class="grid md:grid-cols-2 gap-8">
+          <div class="p-8 md:p-12 text-white">
+            <h2 class="font-serif text-[clamp(1.5rem,3vw,2rem)] font-bold mb-4">会员专属福利</h2>
+            <p class="text-white/80 mb-6 text-sm md:text-base">成为Lumière会员，尊享专属特权，体验高端美发服务与定制化护理方案，让每一次造型都成为艺术享受。</p>
+            
+            <ul class="space-y-3 mb-8">
+              <li class="flex items-start">
+                <i class="fa fa-check-circle text-gold mt-1 mr-2"></i>
+                <span class="text-sm">首次办卡享8折优惠，赠送价值580元奢华护理一次</span>
+              </li>
+              <li class="flex items-start">
+                <i class="fa fa-check-circle text-gold mt-1 mr-2"></i>
+                <span class="text-sm">会员专享造型师优先预约权，生日当月双倍积分</span>
+              </li>
+              <li class="flex items-start">
+                <i class="fa fa-check-circle text-gold mt-1 mr-2"></i>
+                <span class="text-sm">积分可兑换高端护发产品、免费护理及服务升级</span>
+              </li>
+            </ul>
+            
+            <button class="bg-gold text-deepBrown font-medium px-6 py-3 rounded-full btn-effect">
+              立即加入会员
+            </button>
+          </div>
+          
+          <div class="hidden md:block relative">
+            <img src="https://picsum.photos/id/1059/800/800" alt="会员福利" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-l from-brown/60 to-transparent"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 底部导航栏 -->
+  <footer class="fixed bottom-0 left-0 right-0 bg-white shadow-[0_-2px_10px_rgba(0,0,0,0.05)] z-40">
+    <div class="grid grid-cols-5 h-16">
+      <!-- 首页 -->
+      <a href="#" class="flex flex-col items-center justify-center text-brown">
+        <i class="fa fa-home text-lg"></i>
+        <span class="text-xs mt-1">首页</span>
+      </a>
+      
+      <!-- 服务 -->
+      <a href="#" class="flex flex-col items-center justify-center text-gray-500 hover:text-brown transition-colors">
+        <i class="fa fa-scissors text-lg"></i>
+        <span class="text-xs mt-1">服务</span>
+      </a>
+      
+      <!-- 预约 -->
+      <a href="#" class="flex flex-col items-center justify-center text-white">
+        <div class="w-12 h-12 rounded-full bg-brown flex items-center justify-center -mt-4 shadow-soft btn-effect">
+          <i class="fa fa-calendar-plus-o text-xl"></i>
+        </div>
+        <span class="text-xs mt-1 text-brown">预约</span>
+      </a>
+      
+      <!-- 商城 -->
+      <a href="#" class="flex flex-col items-center justify-center text-gray-500 hover:text-brown transition-colors">
+        <i class="fa fa-shopping-bag text-lg"></i>
+        <span class="text-xs mt-1">商城</span>
+      </a>
+      
+      <!-- 我的 -->
+      <a href="#" class="flex flex-col items-center justify-center text-gray-500 hover:text-brown transition-colors">
+        <i class="fa fa-user text-lg"></i>
+        <span class="text-xs mt-1">我的</span>
+      </a>
+    </div>
+  </footer>
+
+  <!-- JavaScript 交互 -->
+  <script>
+    // 导航栏滚动效果
+    window.addEventListener('scroll', function() {
+      const navbar = document.querySelector('.navbar');
+      if (window.scrollY > 50) {
+        navbar.classList.add('nav-scroll');
+      } else {
+        navbar.classList.remove('nav-scroll');
+      }
+    });
+    
+    // 轮播图自动切换
+    const carouselItems = document.querySelectorAll('.carousel-item');
+    const indicators = document.querySelectorAll('.carousel-overlay + button + button + div button');
+    let currentIndex = 0;
+    
+    function showSlide(index) {
+      // 隐藏所有轮播项
+      carouselItems.forEach(item => {
+        item.classList.add('opacity-0');
+        item.classList.remove('opacity-100');
+      });
+      
+      // 重置所有指示器
+      indicators.forEach(indicator => {
+        indicator.classList.remove('bg-gold');
+        indicator.classList.add('bg-white/60');
+      });
+      
+      // 显示当前轮播项
+      carouselItems[index].classList.add('opacity-100');
+      carouselItems[index].classList.remove('opacity-0');
+      
+      // 激活当前指示器
+      indicators[index].classList.add('bg-gold');
+      indicators[index].classList.remove('bg-white/60');
+      
+      currentIndex = index;
+    }
+    
+    function nextSlide() {
+      let newIndex = currentIndex + 1;
+      if (newIndex >= carouselItems.length) {
+        newIndex = 0;
+      }
+      showSlide(newIndex);
+    }
+    
+    // 自动轮播
+    setInterval(nextSlide, 5000);
+    
+    // 指示器点击事件
+    indicators.forEach((indicator, index) => {
+      indicator.addEventListener('click', () => {
+        showSlide(index);
+      });
+    });
+    
+    // 左右箭头点击事件
+    document.querySelector('.carousel-overlay + button').addEventListener('click', () => {
+      let newIndex = currentIndex - 1;
+      if (newIndex < 0) {
+        newIndex = carouselItems.length - 1;
+      }
+      showSlide(newIndex);
+    });
+    
+    document.querySelector('.carousel-overlay + button + button').addEventListener('click', nextSlide);
+  </script>
+</body>
+</html>
